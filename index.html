@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goal Achiever</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" type="image/png" href="C:\Users\mg\Desktop\internship\goalachiever-clone\img\Goal Achiever 1 logo.png">
+    <style>
+        .top-header {
+            background-color: #B8860B;
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .top-header a {
+            color: white;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+        
+        .top-header a:hover {
+            opacity: 0.8;
+        }
+        
+        .divider {
+            border-left: 1px solid rgb(255, 255, 255);
+            height: 20px;
+            margin: 0 15px;
+            display: inline-block;
+        }
+        
+        .social-icons {
+            margin-left: 15px;
+        }
+
+        .main-navigation {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+      
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .nav-menu li {
+            margin: 0 25px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-menu a:hover {
+            color: #B8860B;
+        }
+        
+        .nav-menu a.active {
+            color: #B8860B;
+        }
+        
+        @media (max-width: 991px) {
+            .nav-menu {
+                display: none;
+            }
+        }
+      
+      .hero-video-section {
+          position: relative;
+          height: 100vh;
+          overflow: hidden;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      }
+
+      .hero-video {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width:100%;
+          height:100%;
+          object-fit: cover;
+          z-index: 1;
+      }
+
+      .hero-overlay {
+          position: absolute;
+          top:0;
+          left:0;
+          width:100%;
+          height:100%;
+          background: rgba(0,0,0,.4);
+          z-index:2;
+      }
+
+      .volume-control {
+          position: absolute;
+          top: 30px;
+          left: 30px;
+          z-index: 3;
+          background: rgba(255,255,255,0.2);
+          border-radius: 50%;
+          width:60px;
+          height:60px;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          cursor: pointer;
+      }
+
+      .volume-control i {
+          font-size: 20px;
+          color: #fff;
+      }
+
+      .hero-content {
+          position: relative;
+          z-index: 3;
+          text-align: center;
+          color: #fff;
+          max-width: 800px;
+          padding: 0 20px;
+          overflow: hidden;
+      }
+
+      .slides {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: nowrap;
+          animation: slideLeft 15s infinite;
+      }
+
+      .slide {
+          flex: 0 0 100%;
+          text-align: center;
+      }
+
+      @keyframes slideLeft {
+          0%, 15% {
+              transform: translateX(0);
+          }
+          25%, 40% {
+              transform: translateX(-102%);
+          }
+          50%, 65% {
+              transform: translateX(-200%);
+          }
+          90%, 100% {
+              transform: translateX(0);
+          }
+        }
+
+      .hero-content h1 {
+          font-size:3rem;
+          font-weight:700;
+          text-transform:uppercase;
+          letter-spacing:2px;
+          margin-bottom:20px;
+        }
+
+      .hero-content p {
+        font-size:1.3rem;
+        font-weight:300;
+      }
+
+      .hero-nav-arrow {
+          position: absolute;
+          top:50%;
+          transform:translateY(-50%);
+          background: rgba(255,255,255,0.2);
+          border:none;
+          color:white;
+          font-size:24px;
+          padding:15px 20px;
+          cursor: pointer;
+          z-index:3;
+      }
+
+      .hero-box {
+          border-radius: 8px;
+          overflow: hidden;
+          position: relative;
+          margin-bottom: 30px;
+      }
+
+      .overlay-text {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          background: rgba(0, 0, 0, 0.5);
+          color: #fff;
+          padding: 15px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          transition: background 0.3s, color 0.3s;
+      }
+
+      .overlay-text h5 {
+          font-size: 1.5rem;
+          font-weight: 600;
+          margin: 0;
+          font-family: 'Times New Roman', Times, serif;
+      }
+
+      .overlay-text i {
+          font-size: 1.5rem;
+          color: #fff;
+          transition: color 0.3s;
+      }
+
+      .hero-box:hover .overlay-text {
+          background: rgba(255, 255, 255, 0.8);
+          color: #000;
+      }
+
+      .hero-box:hover .overlay-text i {
+          color: #B8860B;
+      }
+      
+      .row-one{
+        margin-top: 150px;
+      }
+      
+      .hero-box{
+        margin: 20px;
+      }
+
+      .card {
+          border-radius: 8px;
+        overflow: hidden;
+        border: none;
+        box-shadow: 0px 2px 15px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+      }
+
+      .card img {
+        cursor: pointer;
+        border-radius: 8px 0 0 8px;
+      }
+
+      .card-body {
+        padding: 15px;
+      }
+
+      .card-title {
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      .card-text {
+        font-size: 0.9rem;
+        color: #555;
+      }
+
+      .btn-buy {
+        background-color: #B8860B;
+        color: #fff;
+        border: 1px solid #B8860B;
+        border-radius: 5px;
+      }
+
+      .btn-buy:hover {
+        background-color: #fff;
+        color: #B8860B;
+      }
+
+      .btn-cart {
+        background-color: #fff;
+        color: #B8860B;
+        border: 1px solid #B8860B;
+        border-radius: 5px;
+      }
+
+      .btn-cart:hover {
+        background-color: #B8860B;
+        color: #fff;
+      }
+
+      .signup-box {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .signup-section h5 {
+        font-size: 1.25rem;
+      }
+
+      .signup-section p {
+        color: #555;
+        font-size: 0.95rem;
+      }
+
+      .signup-section .btn-warning {
+        background-color: #B8860B;
+        border-color: #B8860B;
+      }
+
+      .signup-section .btn-warning:hover {
+        background-color: #fff;
+        color: #B8860B;
+        border-color: #B8860B;
+      }
+
+      .video-section{
+        margin-top: 30px;
+        margin-bottom: 30px;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        color: #484848;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: #B8860B;
+      }
+
+      .footer-logo {
+        max-width: 300px;
+        height: auto;
+      }
+
+    </style>
+</head>
+<body>
+    <div class="top-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="d-flex align-items-center">
+                        <span><i class="fas fa-envelope"></i> SUPPORT@GOALACHIEVER1.COM</span>
+                        <div class="divider"></div>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-pinterest"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <span>LOGIN / SIGN UP</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav class="main-navigation">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-3 col-md-4">
+                    <div class="logo-container">
+                        <div class="logo-text">
+                            <img src="C:\Users\Computer Point\OneDrive\Desktop\Goalachiver\Goal Achiever 1 logo.png" alt="logo">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-9 col-md-8">
+                    <ul class="nav-menu">
+                        <li><a href="#" class="active">HOME</a></li>
+                        <li><a href="#">PRODUCTS</a></li>
+                        <li><a href="#">DONATIONS</a></li>
+                        <li><a href="#">TOOLS</a></li>
+                        <li><a href="#">PARTICIPANTS</a></li>
+                        <li><a href="#">EVENTS</a></li>
+                        <li><a href="#">STORIES</a></li>
+                        <li><a href="#">CONTACT</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-video-section">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="C:\Users\Computer Point\OneDrive\Desktop\Goalachiver\GoalAchieverNewVideo.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero-overlay"></div>
+      <div class="volume-control">
+        <i class="fas fa-volume-mute"></i>
+      </div>
+
+      <div class="hero-content">
+        <div class="slides">
+          <div class="slide">
+            <h1>Will You Help Your Family?</h1>
+            <p>Support them through life challenges and accomplishments</p>
+          </div>
+          <div class="slide">
+            <h1>Make a Difference Today</h1>
+            <p>Help families achieve their dreams and overcome obstacles</p>
+          </div>
+          <div class="slide">
+            <h1>Your Support Matters</h1>
+            <p>Together, we can build a brighter future for families</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container my-5">
+      <div class="row g-3 row-one">
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="position-relative hero-box">
+            <img src="C:\Users\Computer Point\OneDrive\Desktop\Goalachiver\scholarship.png" class="img-fluid w-100" alt="Scholarships">
+            <div class="overlay-text">
+              <h5>Scholarships</h5>
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="position-relative hero-box">
+            <img src="school-donation.png" class="img-fluid w-100" alt="School Donations">
+            <div class="overlay-text">
+              <h5>School Donations</h5>
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="position-relative hero-box">
+            <img src="C:\Users\Computer Point\OneDrive\Desktop\Goalachiver\charity.png" class="img-fluid w-100" alt="Charity">
+            <div class="overlay-text">
+              <h5>Charity</h5>
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </div>
+        </div>
+    
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="position-relative hero-box">
+            <img src="C:\Users\Computer Point\OneDrive\Desktop\Goalachiver\members.png" class="img-fluid w-100" alt="Members">
+            <div class="overlay-text">
+              <h5>Members</h5>
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="position-relative hero-box">
+            <img src="C:\Users\Computer Point\OneDrive\Desktop\Goalachiver\goal-booster-ultimate-reward.png" class="img-fluid w-100" alt="Goal Booster Ultimate Rewards">
+            <div class="overlay-text">
+              <h5>Goal Booster Ultimate Rewards</h5>
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="position-relative hero-box">
+            <img src="goal-setting.png" class="img-fluid w-100" alt="Goal Settings">
+            <div class="overlay-text">
+              <h5>Goal Settings</h5>
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<div class="container my-5">
+  <h2 class="inspired-product text-center fw-bold mt-3">INSPIRED PRODUCTS</h2>
+  <p class="text-center text-muted">Please login to your account to purchase products</p>
+
+  <div class="row g-4 mt-3">
+    <!--1-->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="row g-0">
+          <div class="col-4">
+            <img src="Gallery-58545Colors-50118Polo_Shirt_Royal_Blue_Gray_Back_Ground.jpg" class="img-fluid rounded-start" alt="Product">
+          </div>
+          <div class="col-8 p-3">
+            <h5 class="fw-bold">Member Polo Shirt Adult</h5>
+            <p class="text-muted">$24.99</p>
+            <div class="d-flex justify-content-start align-items-center mt-3">
+              <button class="btn btn-buy">Buy now</button>
+              <button class="btn btn-cart ms-3">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="row g-0">
+          <div class="col-4">
+            <img src="Gallery-68307Gallery-2167Black.png" class="img-fluid rounded-start" alt="Product">
+          </div>
+          <div class="col-8 p-3">
+            <h5 class="fw-bold">Member Hooded Sweatshirt Youth - Without Target</h5>
+            <p class="text-muted">$30.00</p>
+            <div class="d-flex justify-content-start align-items-center mt-3">
+              <button class="btn btn-buy">Buy now</button>
+              <button class="btn btn-cart ms-3">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--3-->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="row g-0">
+          <div class="col-4">
+            <img src="C:\Users\Computer Point\OneDrive\Desktop\Goalachiver\Gallery-1305GA_YOUTH_SS_BLACK.jpg" class="img-fluid rounded-start" alt="Product">
+          </div>
+          <div class="col-8 p-3">
+            <h5 class="fw-bold">Member Hooded Sweatshirt Youth</h5>
+            <p class="text-muted">$29.99</p>
+            <div class="d-flex justify-content-start align-items-center mt-3">
+              <button class="btn btn-buy">Buy now</button>
+              <button class="btn btn-cart ms-3">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--4-->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="row g-0">
+          <div class="col-4">
+            <img src="C:\Users\Computer Point\OneDrive\Desktop\Goalachiver\Gallery-62429Adult_Sweat_Shirt_Blk.jpg" class="img-fluid rounded-start" alt="Product">
+          </div>
+          <div class="col-8 p-3">
+            <h5 class="fw-bold">Member Hooded Sweatshirt Adult</h5>
+            <p class="text-muted">$31.99</p>
+            <div class="d-flex justify-content-start align-items-center mt-3">
+              <button class="btn btn-buy">Buy now</button>
+              <button class="btn btn-cart ms-3">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--5-->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="row g-0">
+          <div class="col-4">
+            <img src="Gallery-75932Black.jpg" class="img-fluid rounded-start" alt="Product">
+          </div>
+          <div class="col-8 p-3">
+            <h5 class="fw-bold">Member Therm-O Snack Insulated Bag</h5>
+            <p class="text-muted">$9.99</p>
+            <div class="d-flex justify-content-start align-items-center mt-3">
+              <button class="btn btn-buy">Buy now</button>
+              <button class="btn btn-cart ms-3">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!--6-->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="row g-0">
+          <div class="col-4">
+            <img src="Gallery-68514dark grey.png" class="img-fluid rounded-start" alt="Product">
+          </div>
+          <div class="col-8 p-3">
+            <h5 class="fw-bold">Member T-Shirt Youth</h5>
+            <p class="text-muted">$19.99</p>
+            <div class="d-flex justify-content-start align-items-center mt-3">
+              <button class="btn btn-buy">Buy now</button>
+              <button class="btn btn-cart ms-3">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+   <!--7-->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="row g-0">
+          <div class="col-4">
+            <img src="C:\Users\Computer Point\OneDrive\Desktop\Goalachiver\Gallery-49281Adult_T_Shirt_Red.jpg" class="img-fluid rounded-start" alt="Product">
+          </div>
+          <div class="col-8 p-3">
+            <h5 class="fw-bold">Member T-Shirt Adult</h5>
+            <p class="text-muted">$21.99</p>
+            <div class="d-flex justify-content-start align-items-center mt-3">
+              <button class="btn btn-buy">Buy now</button>
+              <button class="btn btn-cart ms-3">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!--8-->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="row g-0">
+          <div class="col-4">
+            <img src="Gallery-57342black.png" class="img-fluid rounded-start" alt="Product">
+          </div>
+          <div class="col-8 p-3">
+            <h5 class="fw-bold">Member Panel Cap</h5>
+            <p class="text-muted">$19.99</p>
+            <div class="d-flex justify-content-start align-items-center mt-3">
+              <button class="btn btn-buy">Buy now</button>
+              <button class="btn btn-cart ms-3">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="signup-section py-4">
+  <div class="container">
+    <div class="signup-box d-flex flex-column flex-md-row justify-content-between align-items-center p-3 p-md-4">
+      <div class="signup-text mb-3 mb-md-0">
+        <h5 class="fw-bold mb-1">Sign up</h5>
+        <p class="mb-0">Sign up to Join the Goal Achiever 1 MILLION MOVEMENT!</p>
+      </div>
+      <div>
+        <button class="btn btn-warning text-white px-4" style="font-family: 'Times New Roman', Times, serif; padding: 15px;">SIGN UP!</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="video-section py-4">
+  <div class="container">
+    <div class="ratio ratio-16x9">
+      <iframe src="https://www.youtube.com/embed/tZz5QcvvOb0?controls=1&showinfo=0&rel=0&autoplay=1&loop=1" title="Goal Achiever video" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-section pt-5" style="background-color: #e3e3e3;">
+  <div class="container">
+    <div class="row text-start text-md-left">
+      <div class="col-md-3 mb-3">
+        <img src="Goal Achiever 1 logo.png" alt="Goal Achiever Logo" class="footer-logo mb-3">
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <h6 class="fw-bold">About</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="#">Participant Disclaimer</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Agreement</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <h6 class="fw-bold">Quick Links</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Donations</a></li>
+          <li><a href="#">Our Podcast</a></li>
+          <li><a href="#">Inspiring Stories</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <h6 class="fw-bold">Participants</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="#">Sponsor Participants</a></li>
+          <li><a href="#">School Participants</a></li>
+          <li><a href="#">Member Participants</a></li>
+          <li><a href="#">Educator Participants</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="text-center mt-4 py-3 border-top">
+      <small class="text-muted">&copy; 2025 All rights reserved Goal Achiever Inc.</small>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
